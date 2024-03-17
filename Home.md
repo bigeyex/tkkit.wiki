@@ -35,3 +35,50 @@ window = Window([                                   # the title of the app will 
 app.show(window)                                    # use show to display the window to the screen
 app.run()                                           # don't forget call app.run() at the end.
 ```
+
+
+## Read/Write values:
+
+For example you have a TextBox, you can give it a name:
+```
+TextBox(name='textbox1')
+```
+
+Then you can read its value by `app.get_value('textbox1')` and `app.set_value('textbox1', 'new_value')`
+
+For lables:
+```
+Label(name='my_label')
+```
+
+You can change its text by `app.set_text('my_label', 'new_text')` (the text of a lable is not a "value" as in a user's input)
+
+## Handling events
+
+If you want to run some code after a button is clicked, define a function:
+```python
+def on_button_click():
+  print("the button is clicked")
+```
+
+Then pass it to `on_click` of a Button:
+```python
+Button("A Button", on_click=on_button_click)
+```
+
+## Change part of the screen
+
+For example, your window has two columns:
+```
+window = Window([
+    Row([
+        Column([...content of the first column...], name="col1"), # give the first column a name "col1"
+        Column([...content of the second column...])
+    ])
+])
+```
+
+Then for example when a button is clicked, you can swap the content of a column with other contents:
+```
+app.replace('col1', Column([...some new content...]))
+```
